@@ -1,0 +1,35 @@
+@Library('jenkinslib') _
+import org.devops.tools
+
+pipeline {
+    agent any
+
+    stages {
+        stage('代码拉取') {
+            steps {
+                script {
+                    new org.devops.tools().PrintMes('代码拉取', 'green1')
+                }
+                echo '此处演示「代码拉取」阶段（占位，未实际 checkout 仓库代码）'
+            }
+        }
+
+        stage('代码扫描') {
+            steps {
+                script {
+                    new org.devops.tools().PrintMes('代码扫描', 'blue')
+                }
+                echo '此处演示「代码扫描」阶段（占位，未执行真实扫描命令）'
+            }
+        }
+
+        stage('代码构建') {
+            steps {
+                script {
+                    new org.devops.tools().PrintMes('代码构建', 'red')
+                }
+                echo '此处演示「代码构建」阶段（占位，未执行真实构建命令）'
+            }
+        }
+    }
+}
